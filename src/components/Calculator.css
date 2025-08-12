@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+.calc-container {
+  background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.calc-card {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.calc-header {
+  text-align: center;
+  color: #00f7ff;
+  margin-bottom: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 1.5rem;
+}
+
+.display-input {
+  background: rgba(0, 0, 0, 0.85);
+  color: #39ff14;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  border: none;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 12px rgba(57, 255, 20, 0.4);
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.button-grid .btn {
+  padding: clamp(10px, 3vw, 16px);
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  font-weight: bold;
+  border-radius: 14px;
+  border: none;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.button-grid .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+.button-grid .btn:active::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: ripple 0.5s linear;
+}
+
+@keyframes ripple {
+  from { width: 0; height: 0; opacity: 0.8; }
+  to { width: 200px; height: 200px; opacity: 0; }
+}
+
+.zero-btn {
+  grid-column: span 2;
+}
+
+/* Themed button colors */
+.btn-primary {
+  background: linear-gradient(45deg, #00f7ff, #007bff);
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+}
+
+.btn-warning {
+  background: linear-gradient(45deg, #f7971e, #ffd200);
+  color: white;
+}
+
+.btn-success {
+  background: linear-gradient(45deg, #39ff14, #00c853);
+  color: white;
+}
+
+.btn-light {
+  background: linear-gradient(45deg, #ece9e6, #ffffff);
+  color: #222;
+}
+
+.equal-btn {
+  grid-column: span 1;
+}
+
+/* History styles */
+.history {
+  margin-top: 18px;
+  background: rgba(0,0,0,0.4);
+  padding: 12px;
+  border-radius: 10px;
+  color: #ccc;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.history h6 {
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #00f7ff;
+}
+
+.history li {
+  font-size: 0.85rem;
+  list-style: none;
+}
